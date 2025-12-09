@@ -1,0 +1,37 @@
+#my-button {
+  height: 50px;
+  /* width: 50px; */
+  font-size: 25px;
+  border-radius: 5px;
+  color: white;
+  cursor: pointer;
+  border: none;
+}
+
+/* #my-button.active {
+  background-color: rgb(248, 11, 23);
+  transform: scale(1.1);
+} */
+/*here mention js because this used is js so easily identify where it use*/
+.js-odd {
+  background-color: red;
+}
+.js-even {
+  background-color: green;
+}
+
+.btn1 {
+  height: 20px;
+  width: 80px;
+  background-color: rgb(202, 56, 56);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 15px;
+}
+.js-btn-double {
+  font-size: 30px;
+  height: 40px;
+  width: 160px;
+}

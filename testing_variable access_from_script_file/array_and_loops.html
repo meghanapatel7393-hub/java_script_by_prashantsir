@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Array and Loops</title>
+  </head>
+  <body>
+    <ul>
+      <li><h1>⭐ Common Array Methods</h1></li>
+      <ul>
+        <li>
+          <pre>
+| Method       | Use                     |
+| ------------ | ----------------------- |
+| `push()`     | Add at end              |
+| `pop()`      | Remove from end         |
+| `unshift()`  | Add at start            |
+| `shift()`    | Remove from start       |
+| `indexOf()`  | Get index of value      |
+| `includes()` | Check if value exists   |
+| `slice()`    | Copy part of array      |
+| `splice()`   | Add/remove from array   |
+| `join()`     | Convert array to string |
+| `reverse()`  | Reverse array           |
+| `sort()`     | Sort array              |
+
+
+<h4 style="color: red;">let myArray = [1, "bhavesh", null, true, { likes: "100 milion" }, [1, 2, 3], 4];</h4>
+console.log(myArray);
+myArray.push("Hello");
+console.log("add hello end", myArray);
+myArray.pop();
+console.log("remove last", myArray);
+myArray.push("Heyyy");
+console.log("add Heyyy end", myArray);
+myArray.unshift("boss");
+console.log("add boss start", myArray);
+myArray.shift();
+console.log("remove first", myArray);
+
+//de-structure array
+let [a, b, c, d, e, f, g] = myArray;
+console.log("de-structure array", a, b, c, d, e, f, g);
+
+console.log(
+  "value from nested array -> is array -> ",
+  Array.isArray(myArray[5]),
+  "value -> ",
+  myArray[5][2]
+);
+console.log("value from nested array -> ", myArray[5][2]);
+console.log("value from nested object -> ", myArray[4].likes);
+
+
+myArray.forEach((item) => {
+
+  if (Array.isArray(item)) {
+    console.log(item, "→ Array");
+  } 
+  else if (item === null) {
+    console.log(item, "→ Null");
+  }
+  else if (typeof item === "object") {
+    console.log(item, "→ Object");
+  }
+  else {
+    console.log(item, "→", typeof item);
+  }
+
+});
+
+/**✔ Example: */
+let fruits = ["Apple", "Banana", "Orange"]; 
+
+/**✔ Access values */
+console.log(fruits[0]); // Apple
+console.log(fruits[1]); // Banana
+
+/**✔ Change value */
+fruits[1] = "Mango";
+
+/**✔ Length of array */
+console.log(fruits.length); // 3
+
+/**Examples: */
+fruits.push("Kiwi"); // Add at end
+fruits.pop(); // Remove last
+fruits.unshift("Papaya"); // Add at start
+fruits.shift(); // Remove first
+
+console.log(fruits);
+
+<h1>🔁 LOOPS (Very Simple)</h1>
+<h2>⭐ 1 for Loop</h2>
+
+for (let i = 0; i &lt; 10; i++) {
+  console.log(i);
+}
+
+<h2>⭐ 2 for…of Loop (Best for arrays)</h2>
+
+let fruits = ["Apple", "Banana", "Orange"];
+
+for (let fruit of fruits) {
+  console.log(fruit);
+}
+
+<h2>⭐ 3) forEach() Loop </h2>
+fruits.forEach((fruit) => {
+  console.log(fruit);
+});
+
+<h2>⭐ 4) while Loop </h2>
+let i = 0;
+while (i < 5) {
+  console.log(i);
+  i++;
+}
+<h2>⭐ 5) do…while Loop </h2>
+let j = 0;
+
+do {
+  console.log(j);
+  j++;
+} while (j < 5);
+
+
+let k = 1;
+switch (k) {
+  case 0:
+    console.log("case 0");
+    break;
+  case 1:
+    console.log("case 1");
+    break;
+  default:
+    console.log("default");
+    break;
+}
+
+
+          </pre>
+        </li>
+      </ul>
+    </ul>
+
+    <script src="arrayloops.js"></script>
+  </body>
+</html>

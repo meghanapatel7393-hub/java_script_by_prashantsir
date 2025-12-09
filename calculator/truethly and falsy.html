@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Truthly and Falsy</title>
+  </head>
+  <body>
+    <ul>
+      <li><h1>Truthy and Falsy</h1></li>
+      <ul>
+        <li>
+          Falsy Values : 0, null, undefined, false, Nan, "" (empty string)
+        </li>
+        <li>Truthy Values : All other values not listed as falsy.</li>
+        <li>Used in conditional statements like if</li>
+        <li>Non-boolean values are auto-converted in logical operations.</li>
+        <li>Be explicit in comparisons to avoid unexpected behaviour</li>
+      </ul>
+    </ul>
+
+    <script>
+      let a = " ";
+      if (a) {
+        console.log("Truthy");
+      } else {
+        console.log("Falsy");
+      }
+
+      let h = "";
+      if (h) {
+        console.log("Truthy");
+      } else {
+        console.log("Falsy");
+      }
+
+      let g = "0";
+      if (g) {
+        console.log("Truthy");
+      } else {
+        console.log("Falsy");
+      }
+
+      let b = 0;
+      if (b) {
+        console.log("Truthy");
+      } else {
+        console.log("Falsy");
+      }
+
+      let c = null;
+      if (c) {
+        console.log("Truthy");
+      } else {
+        console.log("Falsy");
+      }
+
+      let d = undefined;
+      if (d) {
+        console.log("Truthy");
+      } else {
+        console.log("Falsy");
+      }
+
+      let e = NaN;
+      if (e) {
+        console.log("Truthy");
+      } else {
+        console.log("Falsy");
+      }
+
+      let f = false;
+      if (f) {
+        console.log("Truthy");
+      } else {
+        console.log("Falsy");
+      }
+    </script>
+  </body>
+</html>

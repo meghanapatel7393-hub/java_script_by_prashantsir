@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>timeout interval map filter</title>
+  </head>
+  <body>
+    <ul>
+      <li><h1>✅ 1. setTimeout()</h1></li>
+      <ul>
+        <li>Runs a function after a delay (only once).</li>
+        <li>Example</li>
+        <li>
+          <pre>
+setTimeout(() => {
+  console.log("Hello after 2 seconds");
+}, 2000);
+</pre
+          >
+        </li>
+      </ul>
+      <li><h1>✅ 2. setInterval()</h1></li>
+      <ul>
+        <li>Runs a function repeatedly after a fixed time.</li>
+        <li>Example:</li>
+        <li>
+          <pre>
+let count = 1;
+
+let timer = setInterval(() => {
+  console.log("Count:", count);
+  count++;
+
+  if (count > 5) {
+    clearInterval(timer); // stop interval
+  }
+}, 1000);
+
+
+        </pre
+          >
+        </li>
+      </ul>
+      <li><h1>✅ 3. filter()</h1></li>
+      <ul>
+        <li>
+          Creates a new array with only the elements that pass a condition.
+        </li>
+        <li>Example: keep only even numbers</li>
+        <li>
+          <pre>
+let numbers = [1, 2, 3, 4, 5, 6];
+
+let evens = numbers.filter(num => num % 2 === 0);
+
+console.log(evens);
+
+
+        </pre
+          >
+        </li>
+      </ul>
+      <li><h1>✅ 4. map()</h1></li>
+      <ul>
+        <li>Creates a new array by modifying each value.</li>
+        <li>Example: multiply each number by 2</li>
+        <li>
+          <pre>
+let numbers = [1, 2, 3, 4];
+
+let doubled = numbers.map(num => num * 2);
+
+console.log(doubled);
+</pre
+          >
+        </li>
+      </ul>
+    </ul>
+  </body>
+</html>

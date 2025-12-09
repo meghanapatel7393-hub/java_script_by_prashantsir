@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JavaScript Functions – Complete Notes</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+        padding: 20px;
+      }
+      h1,
+      h2,
+      h3 {
+        color: #333;
+        margin-top: 30px;
+      }
+      pre {
+        background: #f4f4f4;
+        padding: 15px;
+        border-radius: 5px;
+        overflow-x: auto;
+      }
+      ul {
+        margin-left: 20px;
+      }
+      li {
+        margin-bottom: 8px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>📌 What is a Function?</h1>
+    <ul>
+      <li>A function is a reusable mini-program.</li>
+      <li>You write once → run anytime.</li>
+      <li>It can take inputs, process them, and return output.</li>
+    </ul>
+
+    <h2>Why do we use functions?</h2>
+    <ul>
+      <li>To avoid repeating code</li>
+      <li>To organize logic</li>
+      <li>To make code reusable</li>
+      <li>To make code readable</li>
+    </ul>
+
+    <h2>⚙️ Basic Structure of a Function</h2>
+    <pre>
+function name(parameters) {
+    // logic
+    return result;
+}
+    </pre>
+
+    <pre>
+function multiply(a, b) {
+  return a * b;
+}
+    </pre>
+
+    <h1>✨ Types of Functions in JavaScript</h1>
+
+    <h3>1️⃣ Function Declaration</h3>
+    <pre>
+function greet() {
+  console.log("Hello!");
+}
+greet();
+    </pre>
+
+    <h3>2️⃣ Function Expression</h3>
+    <pre>
+const greet = function() {
+  console.log("Hello!");
+};
+greet();
+    </pre>
+
+    <h3>3️⃣ Arrow Function (Modern)</h3>
+    <pre>
+const greet = () => console.log("Hello!");
+    </pre>
+
+    <h1>❗ Arrow Functions vs Normal Functions</h1>
+
+    <h2>1. Arrow functions do NOT have their own "this"</h2>
+    <pre>
+const obj = {
+  value: 10,
+  show() {
+    setTimeout(() => {
+      console.log(this.value); // 10
+    }, 1000);
+  }
+};
+obj.show();
+    </pre>
+
+    <h2>2. Arrow functions cannot be constructors</h2>
+    <pre>
+const Person = (name) => {
+  this.name = name; // ❌ Error
+};
+    </pre>
+
+    <h2>3. Arrow functions cannot use "arguments"</h2>
+    <pre>
+const sum = (...args) => args.reduce((a, b) => a + b);
+    </pre>
+
+    <h3>More Examples</h3>
+    <pre>
+const add = (a, b) => a + b;
+
+const double = num => num * 2;
+    </pre>
+
+    <h1>🔥 Anonymous Functions</h1>
+    <ul>
+      <li>Function without name</li>
+      <li>Stored in variables</li>
+      <li>Used in callbacks</li>
+      <li>Used inside objects</li>
+    </ul>
+
+    <pre>
+setTimeout(function () {
+  console.log("Hello after 2 sec");
+}, 2000);
+    </pre>
+
+    <h1>📌 Higher-Order Functions (HOF)</h1>
+    <h2>✔ Passing function as argument</h2>
+    <pre>
+function calculate(a, b, operation) {
+  return operation(a, b);
+}
+
+const sum = (x, y) => x + y;
+
+console.log(calculate(5, 3, sum)); // 8
+    </pre>
+
+    <h2>✔ Returning a function</h2>
+    <pre>
+function multiplyBy(num) {
+  return function(n) {
+    return n * num;
+  };
+}
+
+const double = multiplyBy(2);
+console.log(double(5)); // 10
+    </pre>
+
+    <h1>🚀 Function Hoisting</h1>
+    <pre>
+// Works
+greet();
+function greet() {
+  console.log("Hello");
+}
+
+// ❌ Does NOT work
+hello();
+const hello = () => console.log("Hello");
+    </pre>
+
+    <h1>🚀 Closures (MOST IMPORTANT)</h1>
+    <pre>
+function outer() {
+  let count = 0;
+
+  function inner() {
+    count++;
+    console.log(count);
+  }
+
+  return inner;
+}
+
+const counter = outer();
+counter(); // 1
+counter(); // 2
+counter(); // 3
+    </pre>
+
+    <h1>🎯 Pure vs Impure Functions</h1>
+    <h2>Pure</h2>
+    <pre>
+const add = (a, b) => a + b;
+    </pre>
+
+    <h2>Impure</h2>
+    <pre>
+let x = 10;
+function addToX(n) { return x + n; }  // depends on external variable
+
+let count = 0;
+function increase() { count++; }      // changes external variable
+    </pre>
+
+    <h1>🚀 Lexical Scope (Scope Chain)</h1>
+    <pre>
+let a = 10;
+
+function outer() {
+  let b = 20;
+
+  function inner() {
+    let c = 30;
+    console.log(a, b, c);
+  }
+
+  inner();
+}
+outer();
+    </pre>
+
+    <h1>First-Class Functions</h1>
+    <ul>
+      <li>Functions behave like values</li>
+      <li>Can be assigned to variables</li>
+      <li>Passed to other functions</li>
+      <li>Returned from functions</li>
+      <li>Stored in objects/arrays</li>
+    </ul>
+
+    <h1>⭐ FINAL SUMMARY TABLE</h1>
+    <pre>
+| Concept              | Meaning                              | Example          |
+| -------------------- | ------------------------------------ | ---------------- |
+| Higher-Order         | takes/returns function               | arr.map(fn)      |
+| Arrow Function       | shorter syntax                       | n => n+2         |
+| Hoisting             | declarations move to top             | greet()          |
+| Closure              | remembers outer variables            | counter()        |
+| Pure Function        | no side effects                      | a + b            |
+| Lexical Scope        | inner can access outer               | inner()          |
+| Callback             | function inside another              | setTimeout       |
+| First-Class          | functions behave like values         | let f = sum      |
+    </pre>
+
+    <h1>Full Code Example (Your Example Improved)</h1>
+    <pre>
+let sum = function (num1, num2) {
+  return num1 + num2;
+};
+
+let newSum = sum;
+console.log(newSum(2, 5));
+
+console.log(sum(2, 3));
+console.log(typeof sum);
+
+function logResult(callback) {
+  console.log(callback(7, 3));
+}
+logResult(sum);
+
+let sumThreeNumbers = function (num1, num2, num3, sumTwoNumbers) {
+  let sum1 = sumTwoNumbers(num1, num2);
+  return sum1 + num3;
+};
+
+console.log(`Sum of 1, 2, 3 is ${sumThreeNumbers(1, 2, 3, sum)}`);
+
+let obj = {
+  sum: function (num1, num2) {
+    return num1 + num2;
+  },
+};
+console.log(obj.sum(2, 5));
+    </pre>
+  </body>
+</html>

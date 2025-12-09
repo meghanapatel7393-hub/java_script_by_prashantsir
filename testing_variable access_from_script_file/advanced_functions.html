@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Advanced Functions</title>
+  </head>
+  <body>
+    <ul>
+      <li>A function is a reusable mini-program.</li>
+      <li>
+        <pre>
+You write it once → you can run it anytime you want.
+
+It can:
+
+✔ take inputs
+✔ process something
+✔ return output
+
+<h1>Why do we use functions?</h1>
+✔ To avoid repeating code
+✔ To organize logic
+✔ To make code reusable
+✔ To make code readable
+
+<h1>⚙️ Basic Structure of a Function</h1>
+function name(parameters) {
+    // logic
+    return result;
+}
+
+
+Example:
+function multiply(a, b) {
+  return a * b;
+}
+
+
+
+<h1>✨ Types of Functions in JavaScript (simple examples)</h1>
+<h3>1️⃣ Function Declaration</h3>
+function greet() {
+  console.log("Hello!");
+}
+greet();
+
+
+<h3>2️⃣ Function Expression</h3>
+(Function stored in a variable)
+
+const greet = function () {
+  console.log("Hello!");
+};
+greet();
+
+<h3>3️⃣ Arrow Function (modern & clean)</h3>
+const greet = () => console.log("Hello!");
+
+<h1>❗Important difference between arrow functions and normal functions</h1>
+<h2>1 Arrow function does NOT have its own this</h2>
+It borrows this from the surrounding scope.
+const obj = {
+  value: 10,
+  show() {
+    setTimeout(() => {
+      console.log(this.value); // 10
+    }, 1000);
+  }
+};
+obj.show();
+
+✔ normal function would lose this
+✔ arrow function keeps this
+
+
+<h2>2 Arrow functions cannot be used as constructors</h2>
+const Person = (name) => { this.name = name }; // ❌ error
+
+
+<h2>3 Arrow functions cannot use arguments keyword</h2>
+They use rest parameter instead:
+const sum = (...args) => args.reduce((a, b) => a + b);
+
+2nd example: 
+const test = (...args) => console.log(args);
+
+
+<h3>4️⃣ Function with Parameters</h3>
+const add = (a, b) => a + b;
+
+
+<h3>5️⃣ Function returning something</h3>
+const double = (num) => num * 2;
+const result = double(5); // 10
+
+
+<h3>6️⃣ Anonymous Function</h3>
+(No name; used inside objects or callbacks)
+
+setTimeout(function () {
+  console.log("Hello after 2 sec");
+}, 2000);
+
+<h3>7️⃣ Callback Function</h3>
+(Function passed to another function)
+
+function printResult(func) {
+  console.log(func(5, 3));
+}
+printResult((a, b) => a + b);
+
+
+<h2>🔥 Very Important: Functions are values in JavaScript</h2>
+A function behaves like data:
+
+You can:
+
+✔ store in a variable
+✔ pass as argument
+✔ return from a function
+✔ store inside an object
+
+<h1>🧠 Memory Model (very important)</h1>
+When you write:
+
+const sum = (a, b) => a + b;
+const newSum = sum;
+
+
+Both variables point to the same function in memory same as object reference.
+
+
+<h1>1. Higher-Order Functions (HOF)</h1>
+<h3>A function that takes another function as argument OR returns a function.</h3>
+<h2>✔ Example 1 – Passing function as argument</h2>
+function calculate(a, b, operation) {
+  return operation(a, b);
+}
+
+const sum = (x, y) => x + y;
+console.log(calculate(5, 3, sum)); // 8
+
+
+<h2>✔ Example 2 – Returning a function</h2>
+function multiplyBy(num) {
+  return function(n) {
+    return n * num;
+  };
+}
+
+const double = multiplyBy(2);
+console.log(double(5)); // 10
+
+
+<h1>🚀 3. Function Hoisting</h1>
+JavaScript moves function declarations to the top during execution.
+✔ Works:
+greet(); // Hello
+
+function greet() {
+  console.log("Hello");
+}
+
+
+❌ Does NOT work for function expressions or arrow functions:
+hello(); // ❌ error
+
+const hello = () => console.log("Hello");
+
+
+<h1>🚀 4. Closures (MOST IMPORTANT in JS)</h1>
+⭐ Definition:
+
+A closure is when a function remembers the variables of its parent even after the parent has finished executing.
+
+Example:
+function outer() {
+  let count = 0;
+
+  function inner() {
+    count++;
+    console.log(count);
+  }
+
+  return inner;
+}
+
+const counter = outer();
+counter(); // 1
+counter(); // 2
+counter(); // 3
+
+Here:
+
+outer() executes and finishes
+
+But inner() still remembers count
+
+That memory = closure
+
+<h2>✔ Why closures are important?</h2>
+private variables
+
+function factories
+
+state management
+
+callbacks
+
+<h1>🚀 5. Pure vs Impure Functions</h1>
+<h2>🎯 Pure Function</h2>
+
+A function that:
+
+✔ Depends ONLY on its input
+✔ Has NO side effects (doesn’t change outside world)
+
+const add = (a, b) => a + b;
+
+Same inputs → same output always.
+
+
+<h2>⚠ Impure Function</h2>
+Changes something OR uses something outside.
+
+Example 1 – Using global variable
+let x = 10;
+function addToX(n) { return x + n; } // ❌ impure
+
+Example 2 – Modifying global
+let count = 0;
+function increase() { count++; } // ❌ side effect
+
+
+Example 3 – Using random or time
+Math.random()  // ❌ different every time
+Date.now()     // ❌ different every time
+
+
+<h1>🚀 7. Lexical Environment / Scope Chain</h1>
+Every function knows:
+
+its own local variables
+
+variables of the parent function
+
+variables of the outer global scope
+
+Example:
+
+let a = 10;
+
+function outer() {
+  let b = 20;
+
+  function inner() {
+    let c = 30;
+    console.log(a, b, c);
+  }
+
+  inner();
+}
+outer();
+
+
+Output: 10 20 30
+
+
+✔ inner → can access b + a
+✔ outer → cannot access c
+
+<h1>🚀 9. First-Class Functions</h1>
+JavaScript treats functions like data.
+
+You can:
+
+✔ store them in variables
+✔ pass them around
+✔ return them
+✔ keep them in objects
+✔ keep them in arrays
+
+Example:
+const list = [
+  () => console.log("Hello"),
+  (a, b) => a + b
+];
+
+
+
+<h1>⭐ FINAL SUPER SUMMARY</h1>
+| Concept         | Meaning                                | Tiny Example  |
+| --------------- | -------------------------------------- | ------------- |
+| Higher-Order    | Function that takes/returns a function | `arr.map(fn)` |
+| Arrow Functions | Modern, short function syntax          | `a => a+2`    |
+| Hoisting        | Function declarations move to top      | `greet()`     |
+| Closures        | Function remembers outer variables     | `count++`     |
+| Pure Function   | No side effects                        | `a+b`         |
+| Scope           | Inside function only                   | `let x`       |
+| Lexical Scope   | Inner function can access outer        | `inner()`     |
+| Callback        | Function passed to another function    | `setTimeout`  |
+| First-Class     | Functions behave like values           | `let f = sum` |
+
+
+
+        </pre>
+      </li>
+    </ul>
+    <ul>
+      <li>
+        <h1>Anonymous Functions As Values</h1>
+      </li>
+      <ul>
+        <li>
+          Functions in JavaScript are first-class citizens; they can be assigned
+          to variables.
+        </li>
+        <li>Function defined without a name, often assigned to a variables</li>
+        <li>Anonymous functions can be properties in objects.</li>
+        <li>can be passed as arguments to other functions</li>
+        <li>Invoked using () after the function name or variable</li>
+        <li>
+          console.log(myFunction); and typeof myFunction will both indicate it's
+          a function.
+        </li>
+        <li>
+          <pre>
+  let sum = function (num1, num2) {
+        return num1 + num2;
+      };
+      //this is same as object reference
+      let newSum = sum;
+      console.log(newSum(2, 5));
+
+      console.log(sum(2, 3));
+      console.log(typeof sum);
+
+      //pass function as arguments to other functions
+      function logResult(callback) {
+        console.log(callback(7, 3));
+      }
+      logResult(sum);
+
+      //invoking function
+      sum(2, 5);
+
+      //nested functions and anonymous functions (pass function as parameter)
+      let sumThreeNumbers = function (num1, num2, num3, sumTwoNumbers) {
+        let sum1 = sumTwoNumbers(num1, num2);
+        return sum1 + num3;
+      };
+
+      console.log(`Sum of 1, 2, 3 is ${sumThreeNumbers(1, 2, 3, sum)}`);
+
+      //anonymous function as a property in an object
+      let obj = {
+        sum: function (num1, num2) {
+          return num1 + num2;
+        },
+      };
+      console.log(obj.sum(2, 5));
+
+          </pre>
+        </li>
+      </ul>
+    </ul>
+
+    <ul>
+      <li><h1>✅ 1. Functions are values in JavaScript</h1></li>
+      <ul>
+        <li>
+          <pre>
+In JavaScript, a function is NOT special — it behaves exactly like a number, string, object, array, etc.
+
+You can:
+
+✔ store it in a variable
+✔ copy it
+✔ pass it to another function
+✔ return it from another function
+✔ keep it inside an object
+
+This is called a First-Class Function language.
+
+
+
+          </pre>
+        </li>
+        <li>
+          <h1>Final Clean Summary in our example</h1>
+        </li>
+        <ul>
+          <li>
+            <pre>
+| Concept              | Meaning                              | Your Example             |
+| -------------------- | ------------------------------------ | ------------------------ |
+| Function as value    | function stored like a variable      | `let sum = function(){}` |
+| Function reference   | two variables point to same function | `let newSum = sum`       |
+| Function type        | `"function"`                         | `typeof sum`             |
+| Function as argument | pass function into another function  | `logResult(sum)`         |
+| Callback             | function executed inside another     | inside `logResult()`     |
+| Nested function      | function calling another function    | `sumThreeNumbers()`      |
+| Anonymous function   | function without name                | inside `obj.sum`         |
+
+
+          </pre
+            >
+          </li>
+        </ul>
+      </ul>
+    </ul>
+
+    <ul>
+      <li><h1>Modern & Clean ES6 Version</h1></li>
+      <li>here used arrow function not anonymous function</li>
+      <ul>
+        <li>
+          <pre>
+// Simple arrow function
+const sum = (a, b) => a + b;
+
+// Function reference (same as object reference)
+const newSum = sum;
+console.log(newSum(2, 5)); // 7
+
+console.log(sum(2, 3));     // 5
+console.log(typeof sum);    // "function"
+
+// Passing a function as an argument (callback)
+const logResult = (callback) => {
+  console.log(callback(7, 3));
+};
+
+logResult(sum); // 10
+
+// Nested functions + passing function as parameter
+const sumThreeNumbers = (a, b, c, sumTwo) => {
+  const firstTwo = sumTwo(a, b);
+  return firstTwo + c;
+};
+
+console.log(`Sum of 1, 2, 3 is ${sumThreeNumbers(1, 2, 3, sum)}`);
+
+// Anonymous function inside an object
+const obj = {
+  sum: (a, b) => a + b,
+};
+
+console.log(obj.sum(2, 5)); // 7
+
+
+What’s improved in ES6 version?
+✔ Arrow functions → shorter & cleaner
+✔ const instead of let for functions (safer)
+✔ Template strings for clear outputs
+✔ Modern function structure used everywhere
+
+          </pre>
+        </li>
+      </ul>
+    </ul>
+
+    <script>
+      let sum = function (num1, num2) {
+        return num1 + num2;
+      };
+      //this is same as object reference
+      let newSum = sum;
+      console.log(newSum(2, 5));
+
+      console.log(sum(2, 3));
+      console.log(typeof sum);
+
+      //pass function as arguments to other functions
+      function logResult(callback) {
+        console.log(callback(7, 3));
+      }
+      logResult(sum);
+
+      //invoking function
+      sum(2, 5);
+
+      //nested functions and anonymous functions (pass function as parameter)
+      let sumThreeNumbers = function (num1, num2, num3, sumTwoNumbers) {
+        let sum1 = sumTwoNumbers(num1, num2);
+        return sum1 + num3;
+      };
+
+      console.log(`Sum of 1, 2, 3 is ${sumThreeNumbers(1, 2, 3, sum)}`);
+
+      //anonymous function as a property in an object
+      let obj = {
+        sum: function (num1, num2) {
+          return num1 + num2;
+        },
+      };
+      console.log(obj.sum(2, 5));
+    </script>
+  </body>
+</html>

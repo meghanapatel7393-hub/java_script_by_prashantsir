@@ -1,0 +1,30 @@
+.active {
+  background-color: rgb(
+    248,
+    11,
+    23
+  ) !important; /* if we not give important then inline style will override this because inline style has priority
+  
+this things is inline style->  btn.style.background = "green"; // Style change
+
+  */
+  color: white;
+  transform: scale(1.1);
+}
+/*
+best practice is Stop using inline styling at all
+
+#btn {
+  background: green;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+#btn.active {
+  background-color: rgb(248, 11, 23);
+  transform: scale(1.1);
+}
+*/

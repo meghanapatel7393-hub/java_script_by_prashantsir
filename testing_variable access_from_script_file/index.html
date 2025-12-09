@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="index.css" />
+    <title>Document</title>
+  </head>
+  <body>
+    <button
+      id="btnOne"
+      class="btnClass"
+      onclick="`${console.log(abc) } ${console.log(myFirstFunction(abc))}`"
+    >
+      Add to Bag
+    </button>
+    <input type="number" id="inputOne" />
+    <button
+      id="btnOne"
+      class="btnClass"
+      onclick="` ${(inputOne.value) && console.log(isOdd(parseInt(inputOne.value)))} ${console.log('hello')}`"
+    >
+      check no is odd or even
+    </button>
+
+    <button onclick="increase()">Increase Storage Count</button>
+
+    <button id="btn">my button</button>
+    <br />
+    <br />
+    <ul>
+      <li><h1>Object Reference</h1></li>
+      <ul>
+        <li>When you create an object, the object is stored in memory.</li>
+        <li>
+          But your variable does NOT store the object itself — it stores a
+          reference (a pointer/address) to that object.
+        </li>
+        <li>Objects work based on references, not a ctual data.</li>
+        <li>Copying an object copies the reference, not the actual object.</li>
+        <li>
+          When comparing with ==, you are comparing references, not a content.
+        </li>
+        <li>
+          When comparing with ===, you are comparing references, not a content.
+        </li>
+        <li>Changes to one reference affects all copies.</li>
+        <li>
+          <pre>
+          example :
+          
+          var abc = {a:1, b:2, c:3}; 
+          var xyz = abc;
+          xyz.a = 10;
+          console.log(abc); 
+          console.log(xyz);
+
+          here output: {a:10, b:2, c:3} 
+                      {a:10, b:2, c:3}
+
+                      <h3>because abc and xyz are referencing the same object</h3>
+                      <h4>if we changes in one of them it will reflect in both of them because they are referencing the same object</h4>
+          </pre>
+        </li>
+      </ul>
+    </ul>
+
+    <ul>
+      <li><h1>JavaScript Object vs JSON</h1></li>
+      <li>
+        A JavaScript object is a data structure used in JavaScript to store
+        key–value pairs.
+      </li>
+      <li>
+        JSON is just a text format for data exchange. It looks like a JS object,
+        but has strict rules.
+      </li>
+      <li>
+        JSON is a data format used for storing and transporting data between a
+        server and a client.
+      </li>
+
+      <li>
+        <pre>
+1️⃣ JavaScript Object
+
+A JavaScript object is a data structure used in JavaScript to store key–value pairs.
+
+✔ Features:
+
+Keys can be unquoted
+
+Methods/functions allowed
+
+Values can be anything (functions, undefined, symbols, dates, regex, etc.)
+
+Used directly in JavaScript programs
+
+Not meant for data exchange outside JS
+
+✔ Example (VALID JS Object)
+
+
+const user = {
+  name: "John",
+  age: 25,
+  isAdmin: true,
+  greet() {
+    console.log("Hello!");
+  }
+};
+
+
+
+2️⃣ JSON (JavaScript Object Notation)
+
+JSON is just a text format for data exchange.
+It looks like a JS object, but has strict rules.
+
+✔ Features:
+
+Keys must be in double quotes
+
+No functions/methods
+
+No comments
+
+No undefined, no Infinity, no symbols
+
+Only valid types:
+
+string
+
+number
+
+boolean
+
+null
+
+array
+
+object
+
+✔ Example (VALID JSON)
+{
+  "name": "John",
+  "age": 25,
+  "isAdmin": true
+}
+
+
+| Feature        | JavaScript Object      | JSON                                |
+| -------------- | ---------------------- | ----------------------------------- |
+| **Format**     | Real JS data structure | Text/string format                  |
+| **Keys**       | Can be unquoted        | Must be *double-quoted*             |
+| **Functions**  | Allowed                | ❌ Not allowed                       |
+| **Data Types** | All JS types           | Limited types                       |
+| **Usage**      | Inside JS code         | Data sharing (API, config, storage) |
+| **Comments**   | Allowed                | ❌ Not allowed                       |
+
+
+<h2>Convert Object ↔ JSON</h2>
+  🔹 JS Object → JSON string
+  const json = JSON.stringify(user);
+
+  <h2>🔹 JSON string → JS Object</h2>
+  const obj = JSON.parse(json);
+
+
+  <h2>Simple Summary</h2>
+
+JavaScript Object = live data structure (with functions and JS features).
+
+JSON = strict text format used for sending data (APIs, DB, files).
+
+<h2>JSON is data format , JS object is data structure.</h2>
+
+        </pre>
+      </li>
+    </ul>
+
+    <ul>
+      <li><h1>Local Storage</h1></li>
+      <ul>
+        <li>
+          <pre>
+  Local Storage is a storage available in the browser that allows you to save data permanently (until manually removed).
+
+It stores data in key–value pairs
+
+Data does NOT expire on refresh or tab close
+
+Maximum size ~ 5–10 MB
+
+Only stores strings (you convert objects using JSON)
+
+<h1>⭐ Local Storage vs Session Storage</h1>
+| Feature         | Local Storage            | Session Storage      |
+| --------------- | ------------------------ | -------------------- |
+| **Lifetime**    | Never expires            | Clears on tab close  |
+| **Tab Shared?** | Yes                      | No                   |
+| **Max Size**    | ~5MB                     | ~5MB                 |
+| **Use cases**   | Theme, login token, cart | Temporary form state |
+
+
+
+<h1>📌 Basic Local Storage Methods</h1>
+1️⃣ Save data
+            localStorage.setItem("name", "Bhavesh");
+2️⃣ Get data
+            localStorage.getItem("name");
+3️⃣ Remove data
+            localStorage.removeItem("name");
+4️⃣ Clear all data
+            localStorage.clear();
+
+<h1>🧩 Storing Objects (IMPORTANT)</h1>
+Local Storage supports only strings.
+So convert objects → JSON.
+
+✔ Store object
+            const user = { name: "Bhavesh", age: 25 };
+            localStorage.setItem("user", JSON.stringify(user));
+
+✔ Retrieve object
+            const user = JSON.parse(localStorage.getItem("user"));
+            console.log(data.name);
+
+
+
+</pre>
+        </li>
+      </ul>
+    </ul>
+
+    <ul>
+      <li><h1>DOM Properties & Methods</h1></li>
+      <ul>
+        <li>
+          <pre>
+<h1>⭐ DOM Properties</h1>
+<h3>📌 1. Accessing Elements</h3>
+| Property                      | Description                        |
+| ----------------------------- | ---------------------------------- |
+| `document.getElementById()`   | Select element by ID               |
+| `document.querySelector()`    | Select first matching CSS selector |
+| `document.querySelectorAll()` | Select all matching elements       |
+
+
+<h3>📌 2. Content Properties</h3>
+| Property              | Description                               |
+| --------------------- | ----------------------------------------- |
+| `element.innerHTML`   | Gets/sets HTML content                    |
+| `element.innerText`   | Gets/sets **visible** text                |
+| `element.textContent` | Gets/sets **all** text (including hidden) |
+
+
+<h3>📌 3. Attribute Properties</h3>
+| Property                               | Description               |
+| -------------------------------------- | ------------------------- |
+| `element.getAttribute("src")`          | Get attribute             |
+| `element.setAttribute("class", value)` | Set attribute             |
+| `element.removeAttribute()`            | Remove attribute          |
+| `element.hasAttribute()`               | Check if attribute exists |
+
+
+<h3>📌 4. Style & Class</h3>
+| Property                       | Description       |
+| ------------------------------ | ----------------- |
+| `element.style.color = "red"`  | Set inline styles |
+| `element.classList.add()`      | Add a class       |
+| `element.classList.remove()`   | Remove a class    |
+| `element.classList.toggle()`   | Toggle class      |
+| `element.classList.contains()` | Check class       |
+
+
+<h3>📌 5. Value</h3>
+| Property           | Description            |
+| ------------------ | ---------------------- |
+| `input.value`      | Get/set value of input |
+| `checkbox.checked` | Check if checked       |
+
+
+<h3>📌 6. Dimensions</h3>
+| Property               | Description                  |
+| ---------------------- | ---------------------------- |
+| `element.offsetWidth`  | Width including border       |
+| `element.offsetHeight` | Height including border      |
+| `element.clientWidth`  | Width excluding border       |
+| `element.clientHeight` | Height excluding border      |
+| `element.scrollHeight` | Full height including scroll |
+| `element.scrollTop`    | Scroll position top          |
+
+
+<h1>⭐ DOM Methods</h1>
+<h3>📌 1. Create / Insert / Remove</h3>
+| Method                               | Description            |
+| ------------------------------------ | ---------------------- |
+| `document.createElement("div")`      | Create element         |
+| `element.appendChild(child)`         | Append child           |
+| `element.append()`                   | Append (nodes or text) |
+| `element.prepend()`                  | Insert at start        |
+| `element.remove()`                   | Remove element         |
+| `parent.insertBefore(new, existing)` | Insert before a node   |
+
+
+<h3>📌 2. Event Methods</h3>
+| Method                                  | Description         |
+| --------------------------------------- | ------------------- |
+| `element.addEventListener("click", fn)` | Add event           |
+| `element.removeEventListener()`         | Remove event        |
+| `event.preventDefault()`                | Stop default action |
+| `event.stopPropagation()`               | Stop bubbling       |
+
+
+<h3>📌 3. Class Handling</h3>
+| Method                         | Description |
+| ------------------------------ | ----------- |
+| `element.classList.add()`      | Add         |
+| `element.classList.remove()`   | Remove      |
+| `element.classList.toggle()`   | Toggle      |
+| `element.classList.contains()` | Check       |
+
+
+<h3>📌 4. Node Traversing</h3>
+| Method / Property                | Description      |
+| -------------------------------- | ---------------- |
+| `element.parentNode`             | Parent element   |
+| `element.children`               | All children     |
+| `element.firstElementChild`      | First child      |
+| `element.lastElementChild`       | Last child       |
+| `element.nextElementSibling`     | Next sibling     |
+| `element.previousElementSibling` | Previous sibling |
+
+
+<h3>📌 5. Searching</h3>
+| Method                      | Description                           |
+| --------------------------- | ------------------------------------- |
+| `element.matches(selector)` | Check match with CSS selector         |
+| `element.closest(selector)` | Find nearest parent matching selector |
+
+
+<h3>📌 6. Scrolling</h3>
+| Method                     | Description            |
+| -------------------------- | ---------------------- |
+| `element.scrollTo(x, y)`   | Scroll to position     |
+| `element.scrollBy(x, y)`   | Scroll by amount       |
+| `element.scrollIntoView()` | Auto-scroll to element |
+
+
+
+
+          </pre>
+        </li>
+      </ul>
+    </ul>
+
+    <ul>
+      <li>
+        <h1>What is window.location?</h1>
+      </li>
+      <ul>
+        <li>
+          <pre>
+location is a built-in object of the browser (part of window).
+
+It gives full information about the current URL, like:
+https://example.com:8080/about?name=bhavesh#top
+
+<h3>⭐ Common Parts of location</h3>
+| Property            | What it returns                |
+| ------------------- | ------------------------------ |
+| `location.href`     | Full URL                       |
+| `location.protocol` | `https:`                       |
+| `location.hostname` | `example.com`                  |
+| `location.port`     | `8080`                         |
+| `location.pathname` | `/about`                       |
+| `location.search`   | Query params → `?name=bhavesh` |
+| `location.hash`     | `#top`                         |
+| `location.origin`   | `https://example.com:8080`     |
+
+
+<h3>Example</h3>
+console.log(document.location); // window.location
+console.log(location.href);       // Full URL
+console.log(location.hostname);   // example.com
+console.log(location.pathname);   // /about
+console.log(location.search);     // ?name=bhavesh
+console.log(location.hash);  
+
+<h3>⭐ Methods of location</h3>
+
+| Method                  | What it does                 |
+| ----------------------- | ---------------------------- |
+| `location.assign(url)`  | Go to new URL                |
+| `location.replace(url)` | Replace URL (no back button) |
+| `location.reload()`     | Reload page                  |
+
+
+✔ Redirect to another page
+location.href = "https://google.com";
+OR
+location.assign("https://google.com");
+
+✔ Redirect without saving in browser history
+(Back button won’t return)
+location.replace("https://google.com");
+
+
+✔ Reload the page
+location.reload(); // normal reload
+
+
+Force reload (cache ignored):
+location.reload(true);
+
+
+✔ Get Query Parameters
+https://example.com/product?id=10&name=phone
+
+Code:
+console.log(location.search); 
+
+
+<h3>⭐ Change parts of the URL</h3>
+Change hash (does not reload)
+location.hash = "#top";
+
+Change pathname
+location.pathname = "/login";
+
+
+<h3>⭐ Summary Card (Super Simple)</h3>
+location.href → full URL
+
+location.reload() → refresh
+
+location.assign() → redirect
+
+location.replace() → redirect without history
+
+location.search → query params
+
+location.hash → part after #
+
+location.pathname → path
+
+location.hostname → domain
+
+
+<h1>⭐ There are TWO DIFFERENT “locations”</h1>
+<h2>✅ 1. window.location / document.location</h2>
+→ Gives URL info of the webpage
+(not GPS, not physical location)
+Example:
+            console.log(window.location.href);
+          // https://example.com/about?name=bhavesh
+
+        
+This is for:
+
+Getting the current webpage URL
+
+Redirecting
+
+Reloading
+
+Reading query parameters
+
+Changing hash
+
+✔ Works without permission
+✔ Works everywhere
+❌ NOT related to GPS
+
+
+<h2>✅ 2. navigator.geolocation</h2>
+→ Gives user's REAL physical location (GPS)
+Example:
+            navigator.geolocation.getCurrentPosition(...);
+
+This gives:
+
+latitude
+
+longitude
+
+accuracy
+
+speed
+
+heading
+
+✔ Needs user permission
+✔ Needs HTTPS
+✔ Gives real human location
+❌ Not about URL
+
+<h3>⭐ SIMPLE COMPARISON TABLE</h3>
+| Feature           | `window.location`       | `navigator.geolocation` |
+| ----------------- | ----------------------- | ----------------------- |
+| Type              | URL Location            | GPS Location            |
+| Returns           | URL, path, query params | Latitude, Longitude     |
+| Permission Needed | ❌ No                    | ✅ Yes                   |
+| Physical position | ❌ No                    | ✅ Yes                   |
+| Purpose           | Navigation, redirect    | Maps, tracking          |
+| Works on          | All pages               | HTTPS only              |
+
+
+          
+
+
+          </pre>
+        </li>
+      </ul>
+    </ul>
+
+    <script src="index.js"></script>
+  </body>
+</html>

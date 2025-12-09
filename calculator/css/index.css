@@ -1,0 +1,32 @@
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+.button-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+#calculator {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid black;
+  border-radius: 5px;
+  align-items: center;
+  width: 200px;
+}
+#display {
+  margin: 10px 0px;
+  width: 85%;
+  height: 30px;
+  font-size: 25px;
+}
+
+.btn {
+  margin: 5px;
+  width: 45px;
+  height: 45px;
+}
